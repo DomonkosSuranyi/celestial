@@ -1,0 +1,182 @@
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(46, 77, 128, 0.45), transparent 32%),
+    linear-gradient(180deg, #08111c 0%, #05080d 100%);
+  color: #edf3ff;
+  font: 16px/1.4 "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+.layout {
+  box-sizing: border-box;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.panel,
+.viewer {
+  box-sizing: border-box;
+  border: 1px solid rgba(173, 201, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(6, 10, 18, 0.8);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.panel {
+  padding: 24px;
+}
+
+.panel h1 {
+  margin: 0 0 18px;
+  font: 700 1.7rem/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.02em;
+}
+
+.controls {
+  display: grid;
+  gap: 14px;
+}
+
+.group {
+  margin: 0;
+  border: 1px solid rgba(173, 201, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(10, 16, 27, 0.88);
+  padding: 14px;
+}
+
+.group legend {
+  padding: 0 8px;
+  color: #edf3ff;
+  font: 700 0.95rem/1.2 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.03em;
+}
+
+.group-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.controls label {
+  display: grid;
+  gap: 6px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.controls span {
+  color: #c7d6f3;
+  font-size: 0.95rem;
+}
+
+.controls input,
+.controls button {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid rgba(193, 214, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(12, 20, 32, 0.92);
+  color: #f6f8fc;
+  font: inherit;
+  padding: 12px 14px;
+}
+
+.controls input:focus,
+.controls button:focus {
+  outline: 2px solid rgba(132, 182, 255, 0.75);
+  outline-offset: 2px;
+}
+
+.checkbox {
+  align-items: center;
+  grid-template-columns: 20px 1fr;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.checkbox span {
+  color: #edf3ff;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 4px;
+}
+
+.controls button {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#generate {
+  background: linear-gradient(135deg, #0c8f78, #17799f);
+}
+
+#download-svg {
+  background: linear-gradient(135deg, #a75f14, #7d3f11);
+}
+
+.note,
+.status {
+  margin: 14px 0 0;
+  color: #aab9d6;
+  font-size: 0.9rem;
+}
+
+.viewer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: auto;
+  padding: 24px;
+}
+
+#celestial-map {
+  min-width: 0;
+  width: 100%;
+  min-height: 320px;
+}
+
+#celestial-map canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+#celestial-zoomin,
+#celestial-zoomout,
+#celestial-form,
+#d3-celestial-footer {
+  display: none !important;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .group-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .viewer {
+    padding: 16px;
+  }
+}

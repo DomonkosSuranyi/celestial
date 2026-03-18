@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Static Star Map SVG Generator</title>
+  <link rel="stylesheet" href="d3-celestial/celestial.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="d3-celestial/lib/d3.min.js"></script>
+  <script src="d3-celestial/lib/d3.geo.projection.min.js"></script>
+  <script src="d3-celestial/celestial.js"></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Star Map SVG Generator</h1>
+      <form id="controls" class="controls">
+        <fieldset class="group">
+          <legend>View</legend>
+          <div class="group-grid">
+            <label>
+              <span>Latitude</span>
+              <input id="lat" name="lat" type="number" min="-90" max="90" step="0.0001" value="47.4979" required>
+            </label>
+            <label>
+              <span>Longitude</span>
+              <input id="lon" name="lon" type="number" min="-180" max="180" step="0.0001" value="19.0402" required>
+            </label>
+            <label class="full-width">
+              <span>Datetime (UTC)</span>
+              <input id="datetime" name="datetime" type="datetime-local" value="2026-03-17T21:00" required>
+            </label>
+            <label class="full-width">
+              <span>Diameter</span>
+              <input id="diameter" name="diameter" type="number" min="240" step="10" value="900" required>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Stars</legend>
+          <div class="group-grid">
+            <label>
+              <span>Star disk base</span>
+              <input id="star-disk-base" name="starDiskBase" type="number" step="0.1" value="7" required>
+            </label>
+            <label>
+              <span>Star disk exponent</span>
+              <input id="star-disk-exponent" name="starDiskExponent" type="number" step="0.01" value="-0.28" required>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Constellation Lines</legend>
+          <div class="group-grid">
+            <label>
+              <span>Thickness</span>
+              <input id="constellation-line-thickness" name="constellationLineThickness" type="number" min="0" step="0.1" value="1" required>
+            </label>
+            <label>
+              <span>Opacity</span>
+              <input id="constellation-line-opacity" name="constellationLineOpacity" type="number" min="0" max="1" step="0.01" value="1" required>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Reference Lines</legend>
+          <div class="group-grid">
+            <label>
+              <span>Equator thickness</span>
+              <input id="equator-thickness" name="equatorThickness" type="number" min="0" step="0.1" value="1.3" required>
+            </label>
+            <label>
+              <span>Equator opacity</span>
+              <input id="equator-line-opacity" name="equatorLineOpacity" type="number" min="0" max="1" step="0.01" value="1" required>
+            </label>
+            <label class="checkbox full-width">
+              <input id="show-graticule" name="showGraticule" type="checkbox" checked>
+              <span>Show graticule</span>
+            </label>
+            <label>
+              <span>Graticule thickness</span>
+              <input id="graticule-thickness" name="graticuleThickness" type="number" min="0" step="0.1" value="0.6" required>
+            </label>
+            <label>
+              <span>Graticule opacity</span>
+              <input id="graticule-line-opacity" name="graticuleLineOpacity" type="number" min="0" max="1" step="0.01" value="1" required>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="group">
+          <legend>Milky Way</legend>
+          <div class="group-grid">
+            <label class="checkbox full-width">
+              <input id="milky-way" name="milkyWay" type="checkbox" checked>
+              <span>Milky Way</span>
+            </label>
+            <label class="full-width">
+              <span>Milky Way opacity</span>
+              <input id="milky-way-opacity" name="milkyWayOpacity" type="number" min="0" max="1" step="0.01" value="0.15" required>
+            </label>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button id="generate" type="submit">Generate</button>
+          <button id="download-svg" type="button">SVG file</button>
+        </div>
+      </form>
+      <p class="note">Datetime is interpreted as UTC so the result is unambiguous for any latitude/longitude.</p>
+      <p class="note">Open this page through a local web server so the bundled sky data can load.</p>
+    </section>
+    <section class="viewer">
+      <div id="celestial-map"></div>
+      <div id="status" class="status" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
